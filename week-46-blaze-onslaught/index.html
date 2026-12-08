@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<script>window.DEFAULT_WEEK = "week-46-blaze-onslaught";</script>
+<script>window.SITE_PAGES = true; window.DEFAULT_WEEK = "week-46-blaze-onslaught";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guild Battle Stats</title>
@@ -66,10 +66,11 @@ header.top { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; j
 .meta { color: var(--text-secondary); margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
 .meta b { color: var(--text-primary); font-weight: 600; }
 .picker { display: flex; gap: 8px; flex-wrap: wrap; }
-.picker button { font: 600 13px Inter, sans-serif; color: var(--text-secondary); background: var(--surface-2); border: 1px solid var(--line);
-  border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: .15s; }
-.picker button:hover { color: var(--text-primary); border-color: var(--violet); }
-.picker button.on { color: #0b0911; background: linear-gradient(92deg, #f2c14e, #d55181); border-color: transparent; }
+.picker button, .picker a { font: 700 14px Inter, sans-serif; color: var(--text-secondary); background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 14px; padding: 7px 16px; cursor: pointer; transition: .15s; text-decoration: none; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.picker small { font-size: 11px; font-weight: 500; opacity: .75; }
+.picker button:hover, .picker a:hover { color: var(--text-primary); border-color: var(--violet); }
+.picker .on { color: #0b0911; background: linear-gradient(92deg, #f2c14e, #d55181); border-color: transparent; }
 
 .card { background: linear-gradient(180deg, var(--surface-2), var(--surface-1)); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .section { margin-top: 22px; }
@@ -143,6 +144,22 @@ svg text.lbl2 { fill: var(--text-secondary); font-weight: 500; paint-order: stro
 .tier-card .stat span { color: var(--text-muted); font-size: 12px; }
 .names { display: flex; flex-wrap: wrap; gap: 6px; }
 .names span { font-size: 12px; background: var(--surface-3); border-radius: 6px; padding: 2px 8px; color: var(--text-secondary); }
+
+.vs-grid { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px 18px; align-items: center; }
+.vs-h { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; text-align: right; }
+.vs-l { color: var(--text-secondary); }
+.vs-a { text-align: right; color: var(--text-muted); }
+.vs-b { text-align: right; font-weight: 600; }
+.vs-d { text-align: right; }
+.mv-head { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; margin: 14px 0 6px; }
+.mv { display: grid; grid-template-columns: 22px 1fr auto 62px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(47,41,66,.6); }
+.mv-i { color: var(--text-muted); font: 700 13px Sora, sans-serif; text-align: center; }
+.mv-n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-n small { display: block; color: var(--yellow); font-weight: 500; font-size: 11px; }
+.mv-v { color: var(--text-muted); font-size: 13px; }
+.mv-p { text-align: right; font-weight: 700; }
+.mv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px; }
+@media (max-width: 640px) { .vs-grid { gap: 8px 10px; font-size: 13px; } .mv { grid-template-columns: 18px 1fr 52px; } .mv-v { display: none; } .mv-split { grid-template-columns: 1fr; gap: 0; } }
 
 .att-list { display: grid; gap: 10px; }
 .att-row { display: grid; grid-template-columns: 140px 1fr 70px 110px; gap: 12px; align-items: center; }
@@ -242,7 +259,7 @@ body.share th { letter-spacing: .05em; }
 <div class="wrap" id="app"></div>
 <div class="tip" id="tip"></div>
 <script>
-const DATA = {"config": {"guild": "WhiteSnake", "guild_size": 50, "days": 5, "attempts_per_day": 3}, "generated": "2026-11-16 06:34", "weeks": [{"id": "week-46-blaze-onslaught", "year": null, "week": 46, "event": "Blaze Onslaught", "players": [{"player": "moodysheep", "power": 3766431, "attempts": 15, "damage": 11174756664}, {"player": "HipDysplasia", "power": 4381836, "attempts": 15, "damage": 9426271033}, {"player": "ThatGuy1", "power": 3548534, "attempts": 15, "damage": 5613292040}, {"player": "Calim", "power": 4265350, "attempts": 15, "damage": 5574502566}, {"player": "Cryox", "power": 4420632, "attempts": 15, "damage": 4586405493}, {"player": "Saitek", "power": 3696198, "attempts": 15, "damage": 4474703604}, {"player": "DeathMan", "power": 3700907, "attempts": 15, "damage": 4169866174}, {"player": "NanaBanana", "power": 4375970, "attempts": 15, "damage": 4044505775}, {"player": "TableSugar", "power": 3413124, "attempts": 15, "damage": 4027121186}, {"player": "LeVeloon", "power": 3209949, "attempts": 15, "damage": 4002785217}, {"player": "BadCompany", "power": 3449444, "attempts": 15, "damage": 3810844775}, {"player": "JAX", "power": 3242220, "attempts": 15, "damage": 3780129159}, {"player": "ffema", "power": 3061371, "attempts": 15, "damage": 3439100900}, {"player": "AgentInt", "power": 3466095, "attempts": 15, "damage": 3354081656}, {"player": "AceGambler", "power": 3445169, "attempts": 15, "damage": 3118895484}, {"player": "Marnypopis", "power": 2569099, "attempts": 15, "damage": 3116223142}, {"player": "Kimberlie", "power": 3469398, "attempts": 15, "damage": 2888319553}, {"player": "LegendOfCrom", "power": 3898576, "attempts": 15, "damage": 2708550946}, {"player": "JossJoestar", "power": 2995907, "attempts": 15, "damage": 2646291841}, {"player": "Maxime", "power": 4061884, "attempts": 15, "damage": 2616006234}, {"player": "Majima", "power": 3183997, "attempts": 15, "damage": 2461777433}, {"player": "GiornoJoske", "power": 4079997, "attempts": 15, "damage": 2459706345}, {"player": "Shikawar", "power": 3932948, "attempts": 15, "damage": 2396865465}, {"player": "Jojogodancer", "power": 3369361, "attempts": 15, "damage": 2374497850}, {"player": "Lunaratia", "power": 3244712, "attempts": 15, "damage": 2287008862}, {"player": "TheGuy0606", "power": 2947343, "attempts": 15, "damage": 2194305155}, {"player": "Ebasos", "power": 3102637, "attempts": 15, "damage": 2172712372}, {"player": "Chiaro", "power": 4002176, "attempts": 15, "damage": 2093440035}, {"player": "Sansopp", "power": 4106560, "attempts": 15, "damage": 2087929214}, {"player": "Amaliel", "power": 3071972, "attempts": 15, "damage": 2071535530}, {"player": "Hollow", "power": 3411966, "attempts": 15, "damage": 2046630525}, {"player": "Fioti", "power": 3541034, "attempts": 15, "damage": 1816188667}, {"player": "AccaHowler", "power": 3600069, "attempts": 15, "damage": 1694614697}, {"player": "LawLGD", "power": 2954384, "attempts": 15, "damage": 1631334420}, {"player": "coal", "power": 2711581, "attempts": 15, "damage": 1620210915}, {"player": "StRiN", "power": 2965425, "attempts": 15, "damage": 1493970211}, {"player": "Memo", "power": 2754953, "attempts": 15, "damage": 1224294754}, {"player": "Yann", "power": 3841512, "attempts": 15, "damage": 1219571770}, {"player": "DLD150", "power": 2880882, "attempts": 15, "damage": 1186839747}, {"player": "Fukaumi", "power": 4061618, "attempts": 15, "damage": 1182767495}, {"player": "shaman7718", "power": 2868271, "attempts": 15, "damage": 717017313}, {"player": "nyan", "power": 2923196, "attempts": 13, "damage": 2460177563}, {"player": "JosephTakagi", "power": 3770062, "attempts": 12, "damage": 3437930220}, {"player": "Scoobydoo", "power": 3008818, "attempts": 12, "damage": 2560710526}, {"player": "Flix", "power": 3040944, "attempts": 11, "damage": 1688196461}, {"player": "funiValentin", "power": 2844587, "attempts": 10, "damage": 2125909957}, {"player": "Azeael", "power": 3802733, "attempts": 10, "damage": 963473897}, {"player": "Kenutz", "power": 2858960, "attempts": 9, "damage": 657960431}, {"player": "Roby", "power": 2469933, "attempts": 9, "damage": 652565109}, {"player": "Silver", "power": 2829510, "attempts": 3, "damage": 455321466}], "guilds": [{"rank": 1, "guild": "STARDUST", "damage": 175792022821}, {"rank": 2, "guild": "ZAWARUDO", "damage": 154640235447}, {"rank": 3, "guild": "WhiteSnake", "damage": 142008117847}, {"rank": 4, "guild": "ZOV", "damage": 118648911749}], "warnings": []}]};
+const DATA = {"config": {"guild": "WhiteSnake", "guild_size": 50, "days": 5, "attempts_per_day": 3}, "generated": "2026-12-08 21:53", "weeks": [{"id": "week-46-blaze-onslaught", "year": null, "week": 46, "event": "Blaze Onslaught", "players": [{"player": "moodysheep", "power": 3766431, "attempts": 15, "damage": 11174756664}, {"player": "HipDysplasia", "power": 4381836, "attempts": 15, "damage": 9426271033}, {"player": "ThatGuy1", "power": 3548534, "attempts": 15, "damage": 5613292040}, {"player": "Calim", "power": 4265350, "attempts": 15, "damage": 5574502566}, {"player": "Cryox", "power": 4420632, "attempts": 15, "damage": 4586405493}, {"player": "Saitek", "power": 3696198, "attempts": 15, "damage": 4474703604}, {"player": "DeathMan", "power": 3700907, "attempts": 15, "damage": 4169866174}, {"player": "NanaBanana", "power": 4375970, "attempts": 15, "damage": 4044505775}, {"player": "TableSugar", "power": 3413124, "attempts": 15, "damage": 4027121186}, {"player": "LeVeloon", "power": 3209949, "attempts": 15, "damage": 4002785217}, {"player": "BadCompany", "power": 3449444, "attempts": 15, "damage": 3810844775}, {"player": "JAX", "power": 3242220, "attempts": 15, "damage": 3780129159}, {"player": "ffema", "power": 3061371, "attempts": 15, "damage": 3439100900}, {"player": "AgentInt", "power": 3466095, "attempts": 15, "damage": 3354081656}, {"player": "AceGambler", "power": 3445169, "attempts": 15, "damage": 3118895484}, {"player": "Marnypopis", "power": 2569099, "attempts": 15, "damage": 3116223142}, {"player": "Kimberlie", "power": 3469398, "attempts": 15, "damage": 2888319553}, {"player": "LegendOfCrom", "power": 3898576, "attempts": 15, "damage": 2708550946}, {"player": "JossJoestar", "power": 2995907, "attempts": 15, "damage": 2646291841}, {"player": "Maxime", "power": 4061884, "attempts": 15, "damage": 2616006234}, {"player": "Majima", "power": 3183997, "attempts": 15, "damage": 2461777433}, {"player": "GiornoJoske", "power": 4079997, "attempts": 15, "damage": 2459706345}, {"player": "Shikawar", "power": 3932948, "attempts": 15, "damage": 2396865465}, {"player": "Jojogodancer", "power": 3369361, "attempts": 15, "damage": 2374497850}, {"player": "Lunaratia", "power": 3244712, "attempts": 15, "damage": 2287008862}, {"player": "TheGuy0606", "power": 2947343, "attempts": 15, "damage": 2194305155}, {"player": "Ebasos", "power": 3102637, "attempts": 15, "damage": 2172712372}, {"player": "Chiaro", "power": 4002176, "attempts": 15, "damage": 2093440035}, {"player": "Sansopp", "power": 4106560, "attempts": 15, "damage": 2087929214}, {"player": "Amaliel", "power": 3071972, "attempts": 15, "damage": 2071535530}, {"player": "Hollow", "power": 3411966, "attempts": 15, "damage": 2046630525}, {"player": "Fioti", "power": 3541034, "attempts": 15, "damage": 1816188667}, {"player": "AccaHowler", "power": 3600069, "attempts": 15, "damage": 1694614697}, {"player": "LawLGD", "power": 2954384, "attempts": 15, "damage": 1631334420}, {"player": "coal", "power": 2711581, "attempts": 15, "damage": 1620210915}, {"player": "StRiN", "power": 2965425, "attempts": 15, "damage": 1493970211}, {"player": "Memo", "power": 2754953, "attempts": 15, "damage": 1224294754}, {"player": "Yann", "power": 3841512, "attempts": 15, "damage": 1219571770}, {"player": "DLD150", "power": 2880882, "attempts": 15, "damage": 1186839747}, {"player": "Fukaumi", "power": 4061618, "attempts": 15, "damage": 1182767495}, {"player": "shaman7718", "power": 2868271, "attempts": 15, "damage": 717017313}, {"player": "nyan", "power": 2923196, "attempts": 13, "damage": 2460177563}, {"player": "JosephTakagi", "power": 3770062, "attempts": 12, "damage": 3437930220}, {"player": "Scoobydoo", "power": 3008818, "attempts": 12, "damage": 2560710526}, {"player": "Flix", "power": 3040944, "attempts": 11, "damage": 1688196461}, {"player": "funiValentin", "power": 2844587, "attempts": 10, "damage": 2125909957}, {"player": "Azeael", "power": 3802733, "attempts": 10, "damage": 963473897}, {"player": "Kenutz", "power": 2858960, "attempts": 9, "damage": 657960431}, {"player": "Roby", "power": 2469933, "attempts": 9, "damage": 652565109}, {"player": "Silver", "power": 2829510, "attempts": 3, "damage": 455321466}], "guilds": [{"rank": 1, "guild": "STARDUST", "damage": 175792022821}, {"rank": 2, "guild": "ZAWARUDO", "damage": 154640235447}, {"rank": 3, "guild": "WhiteSnake", "damage": 142008117847}, {"rank": 4, "guild": "ZOV", "damage": 118648911749}], "warnings": []}, {"id": "week-50-blaze-onslaught", "year": null, "week": 50, "event": "Blaze Onslaught", "players": [{"player": "HipDysplasia", "power": 4113318, "attempts": 15, "damage": 14653718713}, {"player": "moodysheep", "power": 4219580, "attempts": 15, "damage": 13301605744}, {"player": "Calim", "power": 5224382, "attempts": 15, "damage": 10450640802}, {"player": "JAX", "power": 3710076, "attempts": 15, "damage": 7027586271}, {"player": "LeVeloon", "power": 3718700, "attempts": 15, "damage": 6929869258}, {"player": "SkyMax2002", "power": 3113188, "attempts": 15, "damage": 6165752791}, {"player": "DeathMan", "power": 4218581, "attempts": 15, "damage": 5569423603}, {"player": "BadCompany", "power": 3890222, "attempts": 15, "damage": 4760119695}, {"player": "Saitek", "power": 4044840, "attempts": 15, "damage": 4684948588}, {"player": "NanaBanana", "power": 5129648, "attempts": 15, "damage": 4524105698}, {"player": "TheGuy0606", "power": 3168441, "attempts": 15, "damage": 3719837809}, {"player": "Maxime", "power": 4774186, "attempts": 15, "damage": 3543096536}, {"player": "Majima", "power": 3560984, "attempts": 15, "damage": 3484805566}, {"player": "Kimberlie", "power": 3835426, "attempts": 15, "damage": 3346674263}, {"player": "Flix", "power": 3716195, "attempts": 15, "damage": 3125274419}, {"player": "JossJoestar", "power": 3407352, "attempts": 15, "damage": 3054151289}, {"player": "Necrosis", "power": 4550749, "attempts": 15, "damage": 2809614952}, {"player": "Hollow", "power": 3935062, "attempts": 15, "damage": 2756149462}, {"player": "Scoobydoo", "power": 3457119, "attempts": 15, "damage": 2751490058}, {"player": "OycheDoniz", "power": 4182679, "attempts": 15, "damage": 2712323618}, {"player": "StRiN", "power": 3357468, "attempts": 15, "damage": 2708885767}, {"player": "GiornoJoske", "power": 4595363, "attempts": 15, "damage": 2683229602}, {"player": "Lunaratia", "power": 3754598, "attempts": 15, "damage": 2645014486}, {"player": "Ebasos", "power": 4024388, "attempts": 15, "damage": 2580013236}, {"player": "Shikawar", "power": 4777737, "attempts": 15, "damage": 2316027791}, {"player": "Yann", "power": 4398992, "attempts": 15, "damage": 2278829908}, {"player": "Chiaro", "power": 4819028, "attempts": 15, "damage": 2276672703}, {"player": "LegendOfCrom", "power": 4417257, "attempts": 15, "damage": 2160149776}, {"player": "Memo", "power": 2974515, "attempts": 15, "damage": 2069187049}, {"player": "Silver", "power": 3028290, "attempts": 15, "damage": 2005432250}, {"player": "Salviazzz", "power": 3428901, "attempts": 15, "damage": 1772455521}, {"player": "Fukaumi", "power": 4736360, "attempts": 15, "damage": 1688634760}, {"player": "coal", "power": 2874672, "attempts": 15, "damage": 1515587547}, {"player": "snafuz", "power": 3297691, "attempts": 15, "damage": 1498658776}, {"player": "shaman7718", "power": 3405941, "attempts": 15, "damage": 967353318}, {"player": "AceGambler", "power": 3674145, "attempts": 14, "damage": 4881692443}, {"player": "AgentInt", "power": 3950337, "attempts": 14, "damage": 3943640433}, {"player": "Jojogodancer", "power": 3705961, "attempts": 13, "damage": 3807322258}, {"player": "Fioti", "power": 4178817, "attempts": 13, "damage": 1759148008}, {"player": "Cryox", "power": 5036038, "attempts": 12, "damage": 6058718188}, {"player": "TableSugar", "power": 3458101, "attempts": 12, "damage": 4846566921}, {"player": "JosephTakagi", "power": 4207138, "attempts": 12, "damage": 4001652618}, {"player": "ffema", "power": 3425500, "attempts": 12, "damage": 3138219261}, {"player": "DLD150", "power": 3118960, "attempts": 12, "damage": 1244646477}, {"player": "Jagger", "power": 2871402, "attempts": 12, "damage": 879930399}, {"player": "ThatGuy1", "power": 3830275, "attempts": 11, "damage": 4412530028}, {"player": "LawLGD", "power": 3166460, "attempts": 10, "damage": 1520258018}, {"player": "Marnypopis", "power": 2574477, "attempts": 7, "damage": 1785860742}, {"player": "funiValentin", "power": 3152237, "attempts": 6, "damage": 1096937017}, {"player": "AccaHowler", "power": 3720301, "attempts": 6, "damage": 627000339}], "guilds": [{"rank": 1, "guild": "STARDUST", "damage": 211362144242}, {"rank": 2, "guild": "WhiteSnake", "damage": 185524341384}, {"rank": 3, "guild": "ZAWARUDO", "damage": 184384792987}, {"rank": 4, "guild": "EOS", "damage": 151340853358}], "warnings": ["Player damage sums to 184,541,444,775 but the guild ranking shows 185,524,341,384 (diff -982,896,609). Check for a typo."]}]};
 const CFG = DATA.config;
 const MAX_ATT = CFG.days * CFG.attempts_per_day;
 const TIERS = [
@@ -302,6 +319,7 @@ function analyse(week, prev) {
     p.prev = q || null;
     p.rankDelta = q ? q.rank - p.rank : null;
     p.shareDelta = q ? p.share - q.share : null;
+    p.dmgDelta = q && q.damage ? p.damage / q.damage - 1 : null;
     p.powerDelta = q ? p.power - q.power : null;
   });
   const sortedDesc = ps.map(p => p.damage);
@@ -349,10 +367,19 @@ const playerTip = (p, A) => tipAttr(p.player, [
   ["Dmg / attempt", short(p.perAtt)], ["Power", full(p.power)], ["Tier", p.tier],
   ["vs expected", p.resid == null ? "—" : signed(p.resid, x => pct(x, 0))]]);
 
+function weekMonth(w) {
+  const jan4 = Date.UTC(w.year ?? 2026, 0, 4), day = new Date(jan4).getUTCDay() || 7;
+  const thursday = new Date(jan4 + ((w.week - 1) * 7 + 4 - day) * 864e5);
+  return thursday.toLocaleString("en", { month: "long", timeZone: "UTC" });
+}
+
 function renderHeader(A) {
   const w = A.week;
-  const picker = analysed.length > 1 ? `<div class="picker">${analysed.map((a, i) =>
-    `<button class="${i === current ? "on" : ""}" data-week="${i}">W${a.week.week} · ${esc(a.week.event)}</button>`).join("")}</div>` : "";
+  const years = new Set(analysed.map(a => a.week.year ?? 2026));
+  const label = x => `${weekMonth(x)}${years.size > 1 ? " " + (x.year ?? 2026) : ""}<small>W${x.week} · ${esc(x.event)}</small>`;
+  const picker = analysed.length > 1 ? `<div class="picker">${analysed.map((a, i) => window.SITE_PAGES
+    ? `<a class="${i === current ? "on" : ""}" href="${window.DEFAULT_WEEK ? "../" : "./"}${encodeURIComponent(a.week.id)}/">${label(a.week)}</a>`
+    : `<button class="${i === current ? "on" : ""}" data-week="${i}">${label(a.week)}</button>`).join("")}</div>` : "";
   return `<header class="top"><div>
     <div class="eyebrow">⚔️ Guild battle report</div>
     <h1 class="title">${esc(w.event)}</h1>
@@ -363,7 +390,7 @@ function renderHeader(A) {
 
 function renderKPIs(A) {
   const prev = analysed[current - 1];
-  const delta = prev ? `<span class="${A.total >= prev.total ? "up" : "down"}">${signed(A.total / prev.total - 1, x => pct(x))}</span> vs W${prev.week.week}` : "all attempts combined";
+  const delta = prev ? `<span class="${A.total >= prev.total ? "up" : "down"}">${signed(A.total / prev.total - 1, x => pct(x))}</span> vs ${weekMonth(prev.week)}` : "all attempts combined";
   const items = [
     ["💥", "Total damage", short(A.total), delta, "var(--gold)", full(A.total)],
     ["🏆", "Guild rank", A.us.rank ? "#" + A.us.rank : "—", A.guilds.length > 1 ? `of ${A.guilds.length} listed` : "", "var(--magenta)"],
@@ -413,9 +440,7 @@ function renderInsights(A) {
   const prev = analysed[current - 1];
   if (prev) {
     const rk = prev.us.rank && A.us.rank ? prev.us.rank - A.us.rank : 0;
-    L.push(["📈", `Vs week ${prev.week.week} (${esc(prev.week.event)}): guild rank ${rk > 0 ? `up <b>${rk}</b>` : rk < 0 ? `down <b>${-rk}</b>` : "unchanged"}, attendance ${signed(A.attempts / A.slots - prev.attempts / prev.slots, x => pct(x))}. Bosses differ week to week — compare shares and ranks, not raw damage.`]);
-    const joined = A.ps.filter(p => !p.prev).map(p => p.player), left = prev.ps.filter(q => !A.ps.some(p => p.player.toLowerCase() === q.player.toLowerCase())).map(q => q.player);
-    if (joined.length || left.length) L.push(["🚪", `${joined.length ? `New: <b>${joined.map(esc).join(", ")}</b>. ` : ""}${left.length ? `Gone: <b>${left.map(esc).join(", ")}</b>.` : ""}`]);
+    L.push(["📈", `Vs ${weekMonth(prev.week)}: guild rank ${rk > 0 ? `up <b>${rk}</b>` : rk < 0 ? `down <b>${-rk}</b>` : "unchanged"}, damage <b>${signed(A.total / prev.total - 1, x => pct(x))}</b>, attendance ${signed(A.attempts / A.slots - prev.attempts / prev.slots, x => pct(x))}.`]);
   }
   return `<div class="card"><div class="section-head"><h2><span class="em">🧠</span>Key insights</h2></div><ul class="insights">${L.map(([i, t]) => `<li><span>${i}</span><span>${t}</span></li>`).join("")}</ul></div>`;
 }
@@ -438,7 +463,7 @@ function renderAwards(A) {
   add("⏱️", "Part-time hero", best(act, p => p.perAtt, p => p.attempts < MAX_ATT), p => `${short(p.perAtt)} per attempt in ${p.attempts}/${MAX_ATT} attempts — full run ≈ ${short(p.perAtt * MAX_ATT)}`, "var(--yellow)");
   if (prev) {
     add("📈", "Most improved", best(A.ps, p => p.rankDelta, p => p.rankDelta > 0), p => `up ${p.rankDelta} places (#${p.prev.rank} → #${p.rank})`, "var(--green)");
-    add("🏋️", "Biggest power gain", best(A.ps, p => p.powerDelta, p => p.powerDelta > 0), p => `+${full(p.powerDelta)} power since W${prev.week.week}`, "var(--aqua)");
+    add("🏋️", "Biggest power gain", best(A.ps, p => p.powerDelta, p => p.powerDelta > 0), p => `+${full(p.powerDelta)} power since ${weekMonth(prev.week)}`, "var(--aqua)");
   } else {
     add("💤", "Sleeping giant", best(A.ps, p => -p.resid, p => giants.has(p) && p.attempts >= MAX_ATT && p.resid < 0), p => `top-25% power, ${signed(p.resid, x => pct(x, 0))} vs expected`, "var(--red)");
     add("🧱", "Strongest roster", best(A.ps, p => p.power), p => `${full(p.power)} power · #${p.rank} in damage`, "var(--orange)");
@@ -594,29 +619,109 @@ function renderHistory() {
   const X = i => pl + 40 + (W - pl - pr - 80) * (i / (analysed.length - 1)), Y = v => pt + (H - pt - pb) * (1 - v / max);
   let g = "";
   for (let i = 0; i <= 4; i++) { const v = max * i / 4; g += `<line class="grid-line" x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end">${short(v, 0)}</text>`; }
-  analysed.forEach((a, i) => g += `<text x="${X(i)}" y="${H - pb + 22}" text-anchor="middle">W${a.week.week}</text>`);
+  analysed.forEach((a, i) => g += `<text x="${X(i)}" y="${H - pb + 22}" text-anchor="middle">${weekMonth(a.week)}</text>`);
   const top1 = analysed.map(a => (a.guilds.find(x => x.rank === 1) || {}).damage);
   if (top1.every(v => v)) g += `<polyline points="${top1.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}" fill="none" stroke="var(--neutral)" stroke-width="2" stroke-dasharray="6 5"/>`;
   g += `<polyline points="${tot.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>`;
-  g += analysed.map((a, i) => `<g ${tipAttr(`Week ${a.week.week} · ${a.week.event}`, [["Damage", full(a.total)], ["Rank", a.us.rank ? "#" + a.us.rank : "—"], ["Attendance", pct(a.attempts / a.slots)], ["#1 guild", top1[i] ? short(top1[i]) : "—"]])}>
+  g += analysed.map((a, i) => `<g ${tipAttr(`${weekMonth(a.week)} · W${a.week.week} · ${a.week.event}`, [["Damage", full(a.total)], ["Rank", a.us.rank ? "#" + a.us.rank : "—"], ["Attendance", pct(a.attempts / a.slots)], ["#1 guild", top1[i] ? short(top1[i]) : "—"]])}>
     <circle cx="${X(i)}" cy="${Y(a.total)}" r="7" fill="var(--gold)" stroke="var(--surface-1)" stroke-width="2"/>
     <text x="${X(i)}" y="${Y(a.total) - 14}" text-anchor="middle" style="fill:var(--text-primary);font-weight:700">${a.us.rank ? "#" + a.us.rank : ""}</text>
     <circle class="hit" cx="${X(i)}" cy="${Y(a.total)}" r="16"/></g>`).join("");
-  return `<div class="card section"><div class="section-head"><h2><span class="em">📈</span>Season trend</h2><span class="sub">Bosses change weekly — raw damage is context, rank is the score</span></div>
+  return `<div class="card section"><div class="section-head"><h2><span class="em">📈</span>Season trend</h2><span class="sub">Guild total damage per tournament · label = guild rank</span></div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Guild total damage per week">${g}</svg>
     <div class="legend"><span><i style="background:var(--gold)"></i>${esc(CFG.guild)} (label = rank)</span>${top1.every(v => v) ? `<span>┄ #1 guild</span>` : ""}</div></div>`;
+}
+
+const UP = "#5fd38d", DOWN = "#e66767";
+const attWarn = (p, pm, cm) => [p.prev && p.prev.attempts < MAX_ATT ? `${p.prev.attempts}/${MAX_ATT} att in ${pm}` : "", p.attempts < MAX_ATT ? `${p.attempts}/${MAX_ATT} att in ${cm}` : ""].filter(Boolean).join(" · ");
+const versusTip = (p, pm, cm) => tipAttr(p.player, [
+  ...(p.prev ? [[pm, full(p.prev.damage)]] : []), [cm, full(p.damage)],
+  ["Change", p.dmgDelta == null ? "new player" : signed(p.dmgDelta, x => pct(x, 0))],
+  ["Rank", p.prev ? `#${p.prev.rank} → #${p.rank}` : "#" + p.rank],
+  ["Attempts", p.prev ? `${p.prev.attempts} → ${p.attempts}` : `${p.attempts}`]]);
+
+function renderVersus(A) {
+  const prev = analysed[current - 1];
+  const pm = weekMonth(prev.week), cm = weekMonth(A.week);
+  const top1 = a => (a.guilds.find(g => g.rank === 1) || a.us).damage;
+  const ofTop = a => a.us.damage / top1(a);
+  const pp = x => (x * 100).toFixed(1) + " pp";
+  const rows = [
+    ["🏆", "Guild rank", prev.us.rank ? "#" + prev.us.rank : "—", A.us.rank ? "#" + A.us.rank : "—", prev.us.rank && A.us.rank ? prev.us.rank - A.us.rank : null, x => x + (x === 1 ? " place" : " places")],
+    ["💥", "Total damage", short(prev.total), short(A.total), A.total / prev.total - 1, x => pct(x)],
+    ["👑", "vs #1 guild", pct(ofTop(prev)), pct(ofTop(A)), ofTop(A) - ofTop(prev), pp],
+    ["⚡", "Avg per attempt", short(prev.avgPerAtt), short(A.avgPerAtt), A.avgPerAtt / prev.avgPerAtt - 1, x => pct(x)],
+    ["🎚️", "Median player", short(prev.medPlayer), short(A.medPlayer), A.medPlayer / prev.medPlayer - 1, x => pct(x)],
+    ["🎯", "Attendance", pct(prev.attempts / prev.slots), pct(A.attempts / A.slots), A.attempts / A.slots - prev.attempts / prev.slots, pp],
+    ["✅", "Full clears", `${prev.fullClears}/${prev.ps.length}`, `${A.fullClears}/${A.ps.length}`, A.fullClears - prev.fullClears, x => x],
+  ];
+  const dcell = (v, f) => v == null || Math.abs(v) < 1e-9 ? `<span class="flat">—</span>` : `<span class="${v > 0 ? "up" : "down"}">${v > 0 ? "▲" : "▼"} ${f(Math.abs(v))}</span>`;
+  const guild = `<div class="card"><div class="section-head"><h2><span class="em">🦋</span>Guild</h2></div>
+    <div class="vs-grid"><span></span><span class="vs-h">${pm}</span><span class="vs-h">${cm}</span><span class="vs-h">Change</span>
+    ${rows.map(([ic, l, a, b, d, f]) => `<span class="vs-l">${ic} ${l}</span><span class="num vs-a">${a}</span><span class="num vs-b">${b}</span><span class="num vs-d">${dcell(d, f)}</span>`).join("")}</div></div>`;
+
+  const both = A.ps.filter(p => p.prev).sort((a, b) => b.dmgDelta - a.dmgDelta);
+  const up = both.filter(p => p.dmgDelta > 0).slice(0, 5), down = both.filter(p => p.dmgDelta < 0).slice(-5).reverse();
+  const mover = (p, i) => {
+    const w = attWarn(p, pm, cm);
+    return `<div class="mv" ${versusTip(p, pm, cm)}><span class="mv-i">${i + 1}</span><span class="mv-n">${esc(p.player)}${w ? `<small>⚠ ${w}</small>` : ""}</span>
+      <span class="num mv-v">${short(p.prev.damage, 1)} → ${short(p.damage, 1)}</span><span class="num mv-p ${p.dmgDelta > 0 ? "up" : "down"}">${signed(p.dmgDelta, x => pct(x, 0))}</span></div>`;
+  };
+  const joined = A.ps.filter(p => !p.prev), left = prev.ps.filter(q => !A.ps.some(p => p.player.toLowerCase() === q.player.toLowerCase()));
+  const names = (arr, f) => arr.length ? `<div class="names">${arr.map(f).join("")}</div>` : `<div class="sub">—</div>`;
+  const movers = `<div class="card"><div class="section-head"><h2><span class="em">🎢</span>Movers</h2><span class="sub">Change in total damage</span></div>
+    <div class="mv-head up">▲ Top 5 up</div>${up.map(mover).join("") || `<div class="sub">—</div>`}
+    <div class="mv-head down">▼ Top 5 down</div>${down.map(mover).join("") || `<div class="sub">—</div>`}
+    <div class="mv-split"><div><div class="mv-head" style="color:var(--violet)">🆕 New (${joined.length})</div>${names(joined, p => `<span ${versusTip(p, pm, cm)}>${esc(p.player)} · ${short(p.damage, 1)}</span>`)}</div>
+    <div><div class="mv-head flat">👋 Left (${left.length})</div>${names(left, q => `<span>${esc(q.player)}</span>`)}</div></div></div>`;
+
+  return `<div class="section-head section"><h2><span class="em">🆚</span>${cm} vs ${pm}</h2><span class="sub">${esc(A.week.event)} · W${A.week.week} vs W${prev.week.week}</span></div>
+    <div class="grid two">${guild}${movers}</div>`;
+}
+
+function renderDumbbell(A) {
+  const prev = analysed[current - 1];
+  const pm = weekMonth(prev.week), cm = weekMonth(A.week);
+  const W = plotWidth(1000, 760), narrow = W < 600;
+  const nameW = narrow ? 96 : 150, valW = narrow ? 50 : 200, rowH = narrow ? 21 : 23, pt = 26, pr = 4;
+  const max = niceMax(Math.max(...A.ps.map(p => Math.max(p.damage, p.prev ? p.prev.damage : 0))));
+  const x0 = nameW + 8, x1 = W - valW - pr;
+  const X = v => x0 + (x1 - x0) * v / max;
+  const H = pt + A.ps.length * rowH + 6;
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4; g += `<line class="grid-line" x1="${X(v)}" x2="${X(v)}" y1="${pt - 6}" y2="${H}"/><text x="${X(v)}" y="${pt - 12}" text-anchor="middle">${short(v, 0)}</text>`; }
+  g += A.ps.map((p, i) => {
+    const y = pt + i * rowH + rowH / 2, cx = X(p.damage), warn = attWarn(p, pm, cm);
+    const nm = `<text x="${nameW}" y="${y}" text-anchor="end" dominant-baseline="central" style="font-size:${narrow ? 11 : 12.5}px;fill:var(--text-secondary)">${esc(p.player)}${warn ? " ⚠" : ""}</text>`;
+    let mark, val;
+    if (p.prev) {
+      const px = X(p.prev.damage), c = p.damage >= p.prev.damage ? UP : DOWN;
+      mark = `<line x1="${px}" x2="${cx}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${narrow ? 3 : 4}" stroke-linecap="round" opacity=".55"/>
+        <circle cx="${px}" cy="${y}" r="${narrow ? 3.5 : 4.5}" fill="var(--surface-1)" stroke="${c}" stroke-width="2"/><circle cx="${cx}" cy="${y}" r="${narrow ? 4.5 : 5.5}" fill="${c}"/>`;
+      const d = `<tspan style="fill:${c};font-weight:700">${signed(p.dmgDelta, x => pct(x, 0))}</tspan>`;
+      val = narrow ? d : `${short(p.prev.damage, 1)} → ${short(p.damage, 1)}  ${d}`;
+    } else {
+      mark = `<circle cx="${cx}" cy="${y}" r="${narrow ? 4.5 : 5.5}" fill="var(--violet)"/>`;
+      val = `<tspan style="fill:var(--violet);font-weight:700">new</tspan>`;
+    }
+    const v = `<text x="${W - pr}" y="${y}" text-anchor="end" dominant-baseline="central" style="font-size:${narrow ? 11 : 12}px;fill:var(--text-secondary);font-family:var(--mono)">${val}</text>`;
+    return `<g ${versusTip(p, pm, cm)}>${i % 2 ? "" : `<rect x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}" fill="rgba(255,255,255,.025)"/>`}${nm}${mark}${v}<rect class="hit" x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}"/></g>`;
+  }).join("");
+  return `<div class="card section"><div class="section-head"><h2><span class="em">🏃</span>Every player: ${pm} → ${cm}</h2><span class="sub">Sorted by ${cm} damage · find yourself</span></div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Damage per player, previous vs current tournament">${g}</svg>
+    <div class="legend"><span><i class="ring" style="border-color:${UP}"></i>${pm}</span><span><i class="dot" style="background:${UP}"></i>${cm} — more damage</span><span><i class="dot" style="background:${DOWN}"></i>less damage</span><span><i class="dot" style="background:var(--violet)"></i>new player</span><span>⚠ not all ${MAX_ATT} attempts in one of them</span></div></div>`;
 }
 
 const COLS = [
   ["rank", "#", "r"], ["player", "Player", ""], ["tier", "Tier", ""], ["damage", "Damage", "r"], ["share", "Share", ""], ["attempts", "Att.", "r"],
   ["perAtt", "Dmg / att.", "r"], ["power", "Power", "r"], ["powerRank", "Pwr #", "r"], ["rankVsPower", "Dmg vs pwr rank", "r"],
-  ["eff", "Efficiency", "r"], ["resid", "vs expected", "r"], ["rankDelta", "Δ rank", "r"], ["shareDelta", "Δ share", "r"],
+  ["eff", "Efficiency", "r"], ["resid", "vs expected", "r"], ["dmgDelta", "Δ dmg", "r"], ["rankDelta", "Δ rank", "r"], ["shareDelta", "Δ share", "r"],
 ];
 function renderTable(A, from = 0, to = Infinity) {
   const hasPrev = current > 0;
   const part = (SHARE || EXPORT) && (from > 0 || to < A.ps.length) ? ` · #${from + 1}–${Math.min(to, A.ps.length)}` : "";
   const shareCols = ["rank", "player", "damage", "attempts", "perAtt"];
-  const cols = SHARE ? shareCols.map(k => COLS.find(c => c[0] === k)) : COLS.filter(c => hasPrev || !["rankDelta", "shareDelta"].includes(c[0]));
+  const cols = SHARE ? shareCols.map(k => COLS.find(c => c[0] === k)) : COLS.filter(c => hasPrev || !["dmgDelta", "rankDelta", "shareDelta"].includes(c[0]));
   const q = query.toLowerCase();
   const val = (p, k) => k === "tier" ? "SABCD".indexOf(p.tier) : k === "player" ? p.player.toLowerCase() : p[k] ?? -Infinity;
   const rows = A.ps.slice(from, to).filter(p => !q || p.player.toLowerCase().includes(q)).sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x < y ? -1 : x > y ? 1 : 0) * sortDir; });
@@ -636,6 +741,7 @@ function renderTable(A, from = 0, to = Infinity) {
       case "rankVsPower": return delta(p.rankVsPower, x => x);
       case "eff": return `<span class="num">${Math.round(p.eff)}</span>`;
       case "resid": return p.resid == null ? "—" : `<span class="num ${p.resid > .15 ? "pos" : p.resid < -.15 ? "neg" : "flat"}">${signed(p.resid, x => pct(x, 0))}</span>`;
+      case "dmgDelta": return delta(p.dmgDelta, x => pct(x, 0));
       case "rankDelta": return delta(p.rankDelta, x => x);
       case "shareDelta": return p.shareDelta == null ? `<span class="flat">new</span>` : delta(p.shareDelta, x => pct(x, 2));
     }
@@ -644,7 +750,7 @@ function renderTable(A, from = 0, to = Infinity) {
     <div class="table-tools"><input class="search" id="search" placeholder="🔎 Search player…" value="${esc(query)}"><span class="sub">Click a column to sort</span></div></div>
     <div class="table-wrap"><table><thead><tr>${cols.map(([k, l, c]) => `<th class="${c} ${k === sortKey ? "sorted" : ""}" data-sort="${k}">${l}${k === sortKey ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>
     <tbody>${rows.map(p => `<tr><td class="r">${cell(p, "rank")}</td>${cols.slice(1).map(([k, , c]) => `<td class="${c} ${k === "player" ? "pname" : ""}">${cell(p, k)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-    <div class="legend hint" style="margin-top:30px"><span><b>Efficiency</b> = damage per attempt ÷ power</span><span><b>vs expected</b> = damage per attempt vs trend line for that power</span><span><b>Dmg vs pwr rank</b> = places gained over power ranking</span></div></div>`;
+    <div class="legend hint" style="margin-top:30px">${hasPrev ? `<span><b>Δ</b> = vs ${weekMonth(analysed[current - 1].week)}</span>` : ""}<span><b>Efficiency</b> = damage per attempt ÷ power</span><span><b>vs expected</b> = damage per attempt vs trend line for that power</span><span><b>Dmg vs pwr rank</b> = places gained over power ranking</span></div></div>`;
 }
 
 function render() {
@@ -654,6 +760,7 @@ function render() {
   document.getElementById("app").innerHTML =
     shot("01-summary", renderHeader(A) + renderKPIs(A)) +
     shot("02-race-insights", renderRace(A) + renderInsights(A), "grid two section") +
+    (current > 0 ? shot("02b-versus", renderVersus(A)) + shot("02c-versus-players", renderDumbbell(A)) : "") +
     shot("03-awards", renderAwards(A)) +
     shot("04-distribution", renderDistribution(A)) +
     shot("05-power-carry", renderScatter(A) + renderConcentration(A), "grid section") +
@@ -681,7 +788,12 @@ function renderTableOnly() {
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-week]");
-  if (b) { current = +b.dataset.week; render(); return; }
+  if (b) {
+    current = +b.dataset.week;
+    const q = new URLSearchParams(location.search); q.set("week", analysed[current].week.id);
+    history.replaceState(null, "", "?" + q);
+    render(); return;
+  }
   const th = e.target.closest("th[data-sort]");
   if (th) { const k = th.dataset.sort; if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = ["rank", "player", "tier", "powerRank"].includes(k) ? 1 : -1; } renderTableOnly(); }
 });
