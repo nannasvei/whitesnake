@@ -186,7 +186,11 @@ svg text.lbl2 { fill: var(--text-secondary); font-weight: 500; paint-order: stro
 @media (max-width: 640px) { .vs-grid { gap: 8px 10px; font-size: 13px; } .mv { grid-template-columns: 18px 1fr 52px; } .mv-v { display: none; } .nw { grid-template-columns: 1fr 70px 52px; gap: 8px; } }
 
 .att-list { display: grid; gap: 10px; }
-.att-row { display: grid; grid-template-columns: 140px 1fr 70px 110px; gap: 12px; align-items: center; }
+.att-row { display: grid; grid-template-columns: 140px 1fr 54px 150px 64px 90px; gap: 12px; align-items: center; }
+.att-head { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.att-head > div { text-align: right; } .att-head > div:first-child { text-align: left; }
+.att-row .dmg { text-align: right; } .att-row .dmg small { color: var(--text-muted); margin-left: 6px; }
+.att-row .mult { text-align: right; font-weight: 700; }
 .att-row .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pips { display: grid; grid-template-columns: repeat(5, auto); gap: 8px; justify-content: start; }
 .pips .day { display: flex; gap: 3px; }
@@ -194,7 +198,22 @@ svg text.lbl2 { fill: var(--text-secondary); font-weight: 500; paint-order: stro
 .pips i.on { background: var(--aqua); border-color: var(--aqua); }
 .att-row .lost { text-align: right; color: var(--orange); }
 .att-row .cnt { text-align: right; color: var(--text-secondary); }
-@media (max-width: 640px) { .att-row { grid-template-columns: 1fr auto; } .att-row .pips { grid-column: 1 / -1; order: 3; } .att-row .lost { display: none; } }
+@media (max-width: 640px) { .att-row { grid-template-columns: 1fr auto auto auto; gap: 8px; } .att-row .pips { grid-column: 1 / -1; order: 3; } .att-row .lost, .att-head .lost, .att-head .pp { display: none; } .att-row .dmg small { display: block; margin: 0; } }
+
+.pw-list { columns: 2; column-gap: 36px; }
+.pw { display: grid; grid-template-columns: 120px 1fr 118px 64px; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px solid rgba(47,41,66,.6); break-inside: avoid; font-size: 13px; }
+.pw-n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pw-track { position: relative; height: 12px; background: var(--surface-3); border-radius: 4px; }
+.pw-track::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--text-muted); }
+.pw-track i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.pw-v { text-align: right; font-family: var(--mono); font-size: 12px; }
+.pw-v small { color: var(--text-muted); margin-left: 4px; }
+.pw-d { text-align: right; font-family: var(--mono); font-size: 12px; }
+.pw-d small { color: var(--text-muted); font-family: Inter, sans-serif; margin-right: 3px; }
+.pw-sum { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 16px; color: var(--text-secondary); font-size: 14px; }
+.pw-sum b { font-family: var(--mono); }
+@media (max-width: 900px) { .pw-list { columns: 1; } }
+@media (max-width: 640px) { .pw { grid-template-columns: 92px 1fr 62px 46px; gap: 6px; font-size: 12px; } .pw-v small, .pw-d small { display: none; } }
 
 .table-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .search { background: var(--surface-3); border: 1px solid var(--line); color: var(--text-primary); border-radius: 10px; padding: 9px 12px; font: 14px Inter, sans-serif; min-width: 220px; }
@@ -222,6 +241,20 @@ td.pname { font-weight: 600; }
 .tip .t { font-weight: 700; margin-bottom: 4px; }
 .tip .r { display: flex; justify-content: space-between; gap: 14px; color: var(--text-secondary); }
 .tip .r b { color: var(--text-primary); font-family: var(--mono); font-weight: 500; }
+.tip:has(.tt) { max-width: none; padding: 10px 14px; }
+.tip .t { font-size: 14px; }
+.tt-new { font-weight: 500; font-size: 11px; color: var(--violet); margin-left: 6px; }
+.tt { border-collapse: collapse; font-size: 13px; min-width: 0; margin-top: 4px; }
+.tip .tt td, .tip .tt th { padding: 3px 8px; border: 0; white-space: nowrap; background: none; position: static; left: auto; z-index: auto; width: auto; min-width: 0; max-width: none; box-shadow: none; cursor: default; }
+.tip .tt td:first-child, .tip .tt th:first-child { padding-left: 4px; } .tip .tt td:last-child, .tip .tt th:last-child { padding-right: 4px; }
+.tip .tt tr:nth-child(even) td { background: rgba(255,255,255,.04); }
+.tip .tt th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; text-align: right; border-bottom: 1px solid var(--line); }
+.tt th.c { color: #7fd3f7; } .tt th.p { color: var(--violet); } .tt th:last-child { color: var(--text-muted); }
+.tt .k { color: var(--text-secondary); }
+.tt .c { text-align: right; font-family: var(--mono); color: var(--text-primary); font-weight: 600; }
+.tt .p { text-align: right; font-family: var(--mono); color: #b9b2f0; }
+.tt .d { text-align: right; font-family: var(--mono); font-size: 12px; }
+.tt tr.gold .c { color: var(--gold); }
 .empty { color: var(--text-muted); text-align: center; padding: 30px 10px; }
 footer { margin-top: 40px; color: var(--text-muted); font-size: 12px; text-align: center; }
 
@@ -283,7 +316,7 @@ body.share th { letter-spacing: .05em; }
 <div class="wrap" id="app"></div>
 <div class="tip" id="tip"></div>
 <script>
-const DATA = {"config": {"guild": "WhiteSnake", "guild_size": 50, "days": 5, "attempts_per_day": 3}, "generated": "2026-12-09 05:11", "weeks": [{"id": "week-46-blaze-onslaught", "year": null, "week": 46, "event": "Blaze Onslaught", "players": [{"player": "moodysheep", "power": 3766431, "attempts": 15, "damage": 11174756664}, {"player": "HipDysplasia", "power": 4381836, "attempts": 15, "damage": 9426271033}, {"player": "ThatGuy1", "power": 3548534, "attempts": 15, "damage": 5613292040}, {"player": "Calim", "power": 4265350, "attempts": 15, "damage": 5574502566}, {"player": "Cryox", "power": 4420632, "attempts": 15, "damage": 4586405493}, {"player": "Saitek", "power": 3696198, "attempts": 15, "damage": 4474703604}, {"player": "DeathMan", "power": 3700907, "attempts": 15, "damage": 4169866174}, {"player": "NanaBanana", "power": 4375970, "attempts": 15, "damage": 4044505775}, {"player": "TableSugar", "power": 3413124, "attempts": 15, "damage": 4027121186}, {"player": "LeVeloon", "power": 3209949, "attempts": 15, "damage": 4002785217}, {"player": "BadCompany", "power": 3449444, "attempts": 15, "damage": 3810844775}, {"player": "JAX", "power": 3242220, "attempts": 15, "damage": 3780129159}, {"player": "ffema", "power": 3061371, "attempts": 15, "damage": 3439100900}, {"player": "AgentInt", "power": 3466095, "attempts": 15, "damage": 3354081656}, {"player": "AceGambler", "power": 3445169, "attempts": 15, "damage": 3118895484}, {"player": "Marnypopis", "power": 2569099, "attempts": 15, "damage": 3116223142}, {"player": "Kimberlie", "power": 3469398, "attempts": 15, "damage": 2888319553}, {"player": "LegendOfCrom", "power": 3898576, "attempts": 15, "damage": 2708550946}, {"player": "JossJoestar", "power": 2995907, "attempts": 15, "damage": 2646291841}, {"player": "Maxime", "power": 4061884, "attempts": 15, "damage": 2616006234}, {"player": "Majima", "power": 3183997, "attempts": 15, "damage": 2461777433}, {"player": "GiornoJoske", "power": 4079997, "attempts": 15, "damage": 2459706345}, {"player": "Shikawar", "power": 3932948, "attempts": 15, "damage": 2396865465}, {"player": "Jojogodancer", "power": 3369361, "attempts": 15, "damage": 2374497850}, {"player": "Lunaratia", "power": 3244712, "attempts": 15, "damage": 2287008862}, {"player": "TheGuy0606", "power": 2947343, "attempts": 15, "damage": 2194305155}, {"player": "Ebasos", "power": 3102637, "attempts": 15, "damage": 2172712372}, {"player": "Chiaro", "power": 4002176, "attempts": 15, "damage": 2093440035}, {"player": "Sansopp", "power": 4106560, "attempts": 15, "damage": 2087929214}, {"player": "Amaliel", "power": 3071972, "attempts": 15, "damage": 2071535530}, {"player": "Hollow", "power": 3411966, "attempts": 15, "damage": 2046630525}, {"player": "Fioti", "power": 3541034, "attempts": 15, "damage": 1816188667}, {"player": "AccaHowler", "power": 3600069, "attempts": 15, "damage": 1694614697}, {"player": "LawLGD", "power": 2954384, "attempts": 15, "damage": 1631334420}, {"player": "coal", "power": 2711581, "attempts": 15, "damage": 1620210915}, {"player": "StRiN", "power": 2965425, "attempts": 15, "damage": 1493970211}, {"player": "Memo", "power": 2754953, "attempts": 15, "damage": 1224294754}, {"player": "Yann", "power": 3841512, "attempts": 15, "damage": 1219571770}, {"player": "DLD150", "power": 2880882, "attempts": 15, "damage": 1186839747}, {"player": "Fukaumi", "power": 4061618, "attempts": 15, "damage": 1182767495}, {"player": "shaman7718", "power": 2868271, "attempts": 15, "damage": 717017313}, {"player": "nyan", "power": 2923196, "attempts": 13, "damage": 2460177563}, {"player": "JosephTakagi", "power": 3770062, "attempts": 12, "damage": 3437930220}, {"player": "Scoobydoo", "power": 3008818, "attempts": 12, "damage": 2560710526}, {"player": "Flix", "power": 3040944, "attempts": 11, "damage": 1688196461}, {"player": "funiValentin", "power": 2844587, "attempts": 10, "damage": 2125909957}, {"player": "Azeael", "power": 3802733, "attempts": 10, "damage": 963473897}, {"player": "Kenutz", "power": 2858960, "attempts": 9, "damage": 657960431}, {"player": "Roby", "power": 2469933, "attempts": 9, "damage": 652565109}, {"player": "Silver", "power": 2829510, "attempts": 3, "damage": 455321466}], "guilds": [{"rank": 1, "guild": "STARDUST", "damage": 175792022821}, {"rank": 2, "guild": "ZAWARUDO", "damage": 154640235447}, {"rank": 3, "guild": "WhiteSnake", "damage": 142008117847}, {"rank": 4, "guild": "ZOV", "damage": 118648911749}], "warnings": []}, {"id": "week-50-blaze-onslaught", "year": null, "week": 50, "event": "Blaze Onslaught", "players": [{"player": "HipDysplasia", "power": 4113318, "attempts": 15, "damage": 14653718713}, {"player": "moodysheep", "power": 4190380, "attempts": 15, "damage": 13301605744}, {"player": "Calim", "power": 5224382, "attempts": 15, "damage": 10450640802}, {"player": "Cryox", "power": 5055563, "attempts": 15, "damage": 7138813115}, {"player": "JAX", "power": 3710076, "attempts": 15, "damage": 7027586271}, {"player": "LeVeloon", "power": 3723393, "attempts": 15, "damage": 6929869258}, {"player": "SkyMax2002", "power": 3128398, "attempts": 15, "damage": 6165752791}, {"player": "TableSugar", "power": 3459294, "attempts": 15, "damage": 5939919938}, {"player": "DeathMan", "power": 4218581, "attempts": 15, "damage": 5569423603}, {"player": "AceGambler", "power": 3675494, "attempts": 15, "damage": 5042885121}, {"player": "BadCompany", "power": 3896250, "attempts": 15, "damage": 4760119695}, {"player": "Saitek", "power": 4044840, "attempts": 15, "damage": 4684948588}, {"player": "Jojogodancer", "power": 3659661, "attempts": 15, "damage": 4674367634}, {"player": "NanaBanana", "power": 5129648, "attempts": 15, "damage": 4524105698}, {"player": "ffema", "power": 3425500, "attempts": 15, "damage": 3778889502}, {"player": "TheGuy0606", "power": 3168441, "attempts": 15, "damage": 3719837809}, {"player": "Maxime", "power": 4781641, "attempts": 15, "damage": 3543096536}, {"player": "Majima", "power": 3560984, "attempts": 15, "damage": 3484805566}, {"player": "Kimberlie", "power": 3835426, "attempts": 15, "damage": 3346674263}, {"player": "Flix", "power": 3824150, "attempts": 15, "damage": 3125274419}, {"player": "JossJoestar", "power": 3407352, "attempts": 15, "damage": 3054151289}, {"player": "Necrosis", "power": 4550749, "attempts": 15, "damage": 2809614952}, {"player": "Hollow", "power": 3935062, "attempts": 15, "damage": 2756149462}, {"player": "Scoobydoo", "power": 3457119, "attempts": 15, "damage": 2751490058}, {"player": "OycheDoniz", "power": 4189207, "attempts": 15, "damage": 2712323618}, {"player": "StRiN", "power": 3363135, "attempts": 15, "damage": 2708885767}, {"player": "GiornoJoske", "power": 4595363, "attempts": 15, "damage": 2683229602}, {"player": "Lunaratia", "power": 3754598, "attempts": 15, "damage": 2645014486}, {"player": "Ebasos", "power": 4024388, "attempts": 15, "damage": 2580013236}, {"player": "Shikawar", "power": 4778414, "attempts": 15, "damage": 2316027791}, {"player": "Yann", "power": 4398992, "attempts": 15, "damage": 2278829908}, {"player": "Chiaro", "power": 4819028, "attempts": 15, "damage": 2276672703}, {"player": "LegendOfCrom", "power": 4417257, "attempts": 15, "damage": 2160149776}, {"player": "Memo", "power": 2974515, "attempts": 15, "damage": 2069187049}, {"player": "Fioti", "power": 4227279, "attempts": 15, "damage": 2032114592}, {"player": "Silver", "power": 3028290, "attempts": 15, "damage": 2005432250}, {"player": "Salviazzz", "power": 3428901, "attempts": 15, "damage": 1772455521}, {"player": "Fukaumi", "power": 4736360, "attempts": 15, "damage": 1688634760}, {"player": "DLD150", "power": 3121950, "attempts": 15, "damage": 1630300494}, {"player": "coal", "power": 2874672, "attempts": 15, "damage": 1515587547}, {"player": "snafuz", "power": 3297691, "attempts": 15, "damage": 1498658776}, {"player": "shaman7718", "power": 3405941, "attempts": 15, "damage": 967353318}, {"player": "ThatGuy1", "power": 3855365, "attempts": 14, "damage": 5407788709}, {"player": "AgentInt", "power": 3950337, "attempts": 14, "damage": 3943640433}, {"player": "JosephTakagi", "power": 4207138, "attempts": 12, "damage": 4001652618}, {"player": "LawLGD", "power": 3188304, "attempts": 12, "damage": 1771972792}, {"player": "Jagger", "power": 2877717, "attempts": 12, "damage": 879930399}, {"player": "Marnypopis", "power": 2585487, "attempts": 9, "damage": 2350280943}, {"player": "funiValentin", "power": 3152237, "attempts": 6, "damage": 1096937017}, {"player": "AccaHowler", "power": 3720301, "attempts": 6, "damage": 627000339}], "guilds": [{"rank": 1, "guild": "STARDUST", "damage": 218336526288}, {"rank": 2, "guild": "ZAWARUDO", "damage": 191074187679}, {"rank": 3, "guild": "WhiteSnake", "damage": 190853815271}, {"rank": 4, "guild": "EOS", "damage": 156427007911}], "warnings": []}]};
+const DATA = {"config": {"guild": "WhiteSnake", "guild_size": 50, "days": 5, "attempts_per_day": 3}, "generated": "2026-12-09 05:20", "weeks": [{"id": "week-46-blaze-onslaught", "year": null, "week": 46, "event": "Blaze Onslaught", "players": [{"player": "moodysheep", "power": 3766431, "attempts": 15, "damage": 11174756664}, {"player": "HipDysplasia", "power": 4381836, "attempts": 15, "damage": 9426271033}, {"player": "ThatGuy1", "power": 3548534, "attempts": 15, "damage": 5613292040}, {"player": "Calim", "power": 4265350, "attempts": 15, "damage": 5574502566}, {"player": "Cryox", "power": 4420632, "attempts": 15, "damage": 4586405493}, {"player": "Saitek", "power": 3696198, "attempts": 15, "damage": 4474703604}, {"player": "DeathMan", "power": 3700907, "attempts": 15, "damage": 4169866174}, {"player": "NanaBanana", "power": 4375970, "attempts": 15, "damage": 4044505775}, {"player": "TableSugar", "power": 3413124, "attempts": 15, "damage": 4027121186}, {"player": "LeVeloon", "power": 3209949, "attempts": 15, "damage": 4002785217}, {"player": "BadCompany", "power": 3449444, "attempts": 15, "damage": 3810844775}, {"player": "JAX", "power": 3242220, "attempts": 15, "damage": 3780129159}, {"player": "ffema", "power": 3061371, "attempts": 15, "damage": 3439100900}, {"player": "AgentInt", "power": 3466095, "attempts": 15, "damage": 3354081656}, {"player": "AceGambler", "power": 3445169, "attempts": 15, "damage": 3118895484}, {"player": "Marnypopis", "power": 2569099, "attempts": 15, "damage": 3116223142}, {"player": "Kimberlie", "power": 3469398, "attempts": 15, "damage": 2888319553}, {"player": "LegendOfCrom", "power": 3898576, "attempts": 15, "damage": 2708550946}, {"player": "JossJoestar", "power": 2995907, "attempts": 15, "damage": 2646291841}, {"player": "Maxime", "power": 4061884, "attempts": 15, "damage": 2616006234}, {"player": "Majima", "power": 3183997, "attempts": 15, "damage": 2461777433}, {"player": "GiornoJoske", "power": 4079997, "attempts": 15, "damage": 2459706345}, {"player": "Shikawar", "power": 3932948, "attempts": 15, "damage": 2396865465}, {"player": "Jojogodancer", "power": 3369361, "attempts": 15, "damage": 2374497850}, {"player": "Lunaratia", "power": 3244712, "attempts": 15, "damage": 2287008862}, {"player": "TheGuy0606", "power": 2947343, "attempts": 15, "damage": 2194305155}, {"player": "Ebasos", "power": 3102637, "attempts": 15, "damage": 2172712372}, {"player": "Chiaro", "power": 4002176, "attempts": 15, "damage": 2093440035}, {"player": "Sansopp", "power": 4106560, "attempts": 15, "damage": 2087929214}, {"player": "Amaliel", "power": 3071972, "attempts": 15, "damage": 2071535530}, {"player": "Hollow", "power": 3411966, "attempts": 15, "damage": 2046630525}, {"player": "Fioti", "power": 3541034, "attempts": 15, "damage": 1816188667}, {"player": "AccaHowler", "power": 3600069, "attempts": 15, "damage": 1694614697}, {"player": "LawLGD", "power": 2954384, "attempts": 15, "damage": 1631334420}, {"player": "coal", "power": 2711581, "attempts": 15, "damage": 1620210915}, {"player": "StRiN", "power": 2965425, "attempts": 15, "damage": 1493970211}, {"player": "Memo", "power": 2754953, "attempts": 15, "damage": 1224294754}, {"player": "Yann", "power": 3841512, "attempts": 15, "damage": 1219571770}, {"player": "DLD150", "power": 2880882, "attempts": 15, "damage": 1186839747}, {"player": "Fukaumi", "power": 4061618, "attempts": 15, "damage": 1182767495}, {"player": "shaman7718", "power": 2868271, "attempts": 15, "damage": 717017313}, {"player": "nyan", "power": 2923196, "attempts": 13, "damage": 2460177563}, {"player": "JosephTakagi", "power": 3770062, "attempts": 12, "damage": 3437930220}, {"player": "Scoobydoo", "power": 3008818, "attempts": 12, "damage": 2560710526}, {"player": "Flix", "power": 3040944, "attempts": 11, "damage": 1688196461}, {"player": "funiValentin", "power": 2844587, "attempts": 10, "damage": 2125909957}, {"player": "Azeael", "power": 3802733, "attempts": 10, "damage": 963473897}, {"player": "Kenutz", "power": 2858960, "attempts": 9, "damage": 657960431}, {"player": "Roby", "power": 2469933, "attempts": 9, "damage": 652565109}, {"player": "Silver", "power": 2829510, "attempts": 3, "damage": 455321466}], "guilds": [{"rank": 1, "guild": "STARDUST", "damage": 175792022821}, {"rank": 2, "guild": "ZAWARUDO", "damage": 154640235447}, {"rank": 3, "guild": "WhiteSnake", "damage": 142008117847}, {"rank": 4, "guild": "ZOV", "damage": 118648911749}], "warnings": []}, {"id": "week-50-blaze-onslaught", "year": null, "week": 50, "event": "Blaze Onslaught", "players": [{"player": "HipDysplasia", "power": 4113318, "attempts": 15, "damage": 14653718713}, {"player": "moodysheep", "power": 4190380, "attempts": 15, "damage": 13301605744}, {"player": "Calim", "power": 5224382, "attempts": 15, "damage": 10450640802}, {"player": "Cryox", "power": 5055563, "attempts": 15, "damage": 7138813115}, {"player": "JAX", "power": 3710076, "attempts": 15, "damage": 7027586271}, {"player": "LeVeloon", "power": 3723393, "attempts": 15, "damage": 6929869258}, {"player": "SkyMax2002", "power": 3128398, "attempts": 15, "damage": 6165752791}, {"player": "TableSugar", "power": 3459294, "attempts": 15, "damage": 5939919938}, {"player": "DeathMan", "power": 4218581, "attempts": 15, "damage": 5569423603}, {"player": "AceGambler", "power": 3675494, "attempts": 15, "damage": 5042885121}, {"player": "BadCompany", "power": 3896250, "attempts": 15, "damage": 4760119695}, {"player": "Saitek", "power": 4044840, "attempts": 15, "damage": 4684948588}, {"player": "Jojogodancer", "power": 3659661, "attempts": 15, "damage": 4674367634}, {"player": "NanaBanana", "power": 5129648, "attempts": 15, "damage": 4524105698}, {"player": "ffema", "power": 3425500, "attempts": 15, "damage": 3778889502}, {"player": "TheGuy0606", "power": 3168441, "attempts": 15, "damage": 3719837809}, {"player": "Maxime", "power": 4781641, "attempts": 15, "damage": 3543096536}, {"player": "Majima", "power": 3560984, "attempts": 15, "damage": 3484805566}, {"player": "Kimberlie", "power": 3835426, "attempts": 15, "damage": 3346674263}, {"player": "Flix", "power": 3824150, "attempts": 15, "damage": 3125274419}, {"player": "JossJoestar", "power": 3407352, "attempts": 15, "damage": 3054151289}, {"player": "Necrosis", "power": 4550749, "attempts": 15, "damage": 2809614952}, {"player": "Hollow", "power": 3935062, "attempts": 15, "damage": 2756149462}, {"player": "Scoobydoo", "power": 3457119, "attempts": 15, "damage": 2751490058}, {"player": "OycheDoniz", "power": 4189207, "attempts": 15, "damage": 2712323618}, {"player": "StRiN", "power": 3363135, "attempts": 15, "damage": 2708885767}, {"player": "GiornoJoske", "power": 4595363, "attempts": 15, "damage": 2683229602}, {"player": "Lunaratia", "power": 3754598, "attempts": 15, "damage": 2645014486}, {"player": "Ebasos", "power": 4024388, "attempts": 15, "damage": 2580013236}, {"player": "Shikawar", "power": 4778414, "attempts": 15, "damage": 2316027791}, {"player": "Yann", "power": 4398992, "attempts": 15, "damage": 2278829908}, {"player": "Chiaro", "power": 4819028, "attempts": 15, "damage": 2276672703}, {"player": "LegendOfCrom", "power": 4417257, "attempts": 15, "damage": 2160149776}, {"player": "Memo", "power": 2974515, "attempts": 15, "damage": 2069187049}, {"player": "Fioti", "power": 4227279, "attempts": 15, "damage": 2032114592}, {"player": "Silver", "power": 3028290, "attempts": 15, "damage": 2005432250}, {"player": "Salviazzz", "power": 3428901, "attempts": 15, "damage": 1772455521}, {"player": "Fukaumi", "power": 4736360, "attempts": 15, "damage": 1688634760}, {"player": "DLD150", "power": 3121950, "attempts": 15, "damage": 1630300494}, {"player": "coal", "power": 2874672, "attempts": 15, "damage": 1515587547}, {"player": "snafuz", "power": 3297691, "attempts": 15, "damage": 1498658776}, {"player": "shaman7718", "power": 3405941, "attempts": 15, "damage": 967353318}, {"player": "ThatGuy1", "power": 3855365, "attempts": 14, "damage": 5407788709}, {"player": "AgentInt", "power": 3950337, "attempts": 14, "damage": 3943640433}, {"player": "JosephTakagi", "power": 4207138, "attempts": 12, "damage": 4001652618}, {"player": "LawLGD", "power": 3188304, "attempts": 12, "damage": 1771972792}, {"player": "Jagger", "power": 2877717, "attempts": 12, "damage": 879930399}, {"player": "Marnypopis", "power": 2585487, "attempts": 9, "damage": 2350280943}, {"player": "funiValentin", "power": 3152237, "attempts": 6, "damage": 1096937017}, {"player": "AccaHowler", "power": 3720301, "attempts": 6, "damage": 627000339}], "guilds": [{"rank": 1, "guild": "STARDUST", "damage": 218336526288}, {"rank": 2, "guild": "ZAWARUDO", "damage": 191074187679}, {"rank": 3, "guild": "WhiteSnake", "damage": 190853815271}, {"rank": 4, "guild": "EOS", "damage": 156427007911}], "warnings": []}]};
 const CFG = DATA.config;
 const MAX_ATT = CFG.days * CFG.attempts_per_day;
 const TIERS = [
@@ -386,10 +419,25 @@ document.addEventListener("mousemove", e => {
   tip.style.left = x + "px"; tip.style.top = y + "px"; tip.style.opacity = 1;
 });
 const tipAttr = (title, rows) => `data-tip="${encodeURIComponent(tipHTML(title, rows))}"`;
-const playerTip = (p, A) => tipAttr(p.player, [
-  ["Rank", "#" + p.rank], ["Damage", full(p.damage)], ["Share", pct(p.share, 2)], ["Attempts", `${p.attempts}/${MAX_ATT}`],
-  ["Dmg / attempt", short(p.perAtt)], ["Power", full(p.power)], ["Tier", p.tier],
-  ["vs expected", p.resid == null ? "—" : signed(p.resid, x => pct(x, 0))]]);
+function playerTip(p) {
+  const pa = current > 0 ? analysed[current - 1] : null, q = p.prev;
+  const tierCell = t => `<b style="color:${tierOf(t).color}">${t}</b>`;
+  const dlt = (v, f, good = v > 0) => v == null || !isFinite(v) ? "" : Math.abs(v) < 1e-9 ? `<span class="flat">±0</span>` : `<span style="color:${good ? UP : DOWN}">${signed(v, f)}</span>`;
+  const rows = [
+    ["🏅", "Rank", "#" + p.rank, q && "#" + q.rank, q && dlt(q.rank - p.rank, x => x + (x === 1 ? " place" : " places"))],
+    ["💥", "Damage", short(p.damage), q && short(q.damage), q && dlt(p.dmgDelta, x => pct(x, 0)), "gold"],
+    ["🥧", "Share", pct(p.share, 2), q && pct(q.share, 2), q && dlt(p.shareDelta, x => (x * 100).toFixed(2) + "pp")],
+    ["🎯", "Attempts", `${p.attempts}/${MAX_ATT}`, q && `${q.attempts}/${MAX_ATT}`, q && dlt(p.attempts - q.attempts, x => x)],
+    ["⚡", "Dmg / attempt", short(p.perAtt), q && short(q.perAtt), q && q.perAtt ? dlt(p.perAtt / q.perAtt - 1, x => pct(x, 0)) : ""],
+    ["🧱", "Power", short(p.power), q && short(q.power), q && q.power ? dlt(p.power / q.power - 1, x => pct(x, 1)) : ""],
+    ["🎖️", "Tier", tierCell(p.tier), q && tierCell(q.tier), ""],
+    ["📐", "vs expected", p.resid == null ? "—" : signed(p.resid, x => pct(x, 0)), q && (q.resid == null ? "—" : signed(q.resid, x => pct(x, 0))), ""]];
+  const two = !!pa;
+  const head = two ? `<tr class="h"><th></th><th class="c">${weekMonth(analysed[current].week)}</th><th class="p">${weekMonth(pa.week)}</th><th>Δ</th></tr>` : "";
+  const body = rows.map(([ic, k, c, pv, d, cls]) => `<tr${cls ? ` class="${cls}"` : ""}><td class="k">${ic} ${k}</td><td class="c">${c}</td>${two ? `<td class="p">${q ? pv : ""}</td><td class="d">${q ? d : ""}</td>` : ""}</tr>`).join("");
+  const badge = pa && !q ? ` <span class="tt-new">🆕 new — no ${weekMonth(pa.week)} data</span>` : "";
+  return `data-tip="${encodeURIComponent(`<div class="t">${esc(p.player)}${badge}</div><table class="tt">${head}${body}</table>`)}"`;
+}
 
 function weekMonth(w) {
   const jan4 = Date.UTC(w.year ?? 2026, 0, 4), day = new Date(jan4).getUTCDay() || 7;
@@ -628,13 +676,16 @@ function renderTiers(A) {
 }
 
 function renderAttendance(A) {
-  const miss = A.ps.filter(p => p.missed > 0).sort((a, b) => b.missed - a.missed || b.lost - a.lost);
+  const miss = A.ps.filter(p => p.missed > 0).sort((a, b) => b.attempts - a.attempts || b.damage - a.damage);
   const pips = p => `<div class="pips">${Array.from({ length: CFG.days }, (_, d) => `<div class="day">${Array.from({ length: CFG.attempts_per_day }, (_, k) => `<i class="${d * CFG.attempts_per_day + k < p.attempts ? "on" : ""}"></i>`).join("")}</div>`).join("")}</div>`;
-  const body = miss.length ? `<div class="att-list">${miss.map(p => `<div class="att-row" ${tipAttr(p.player, [["Attempts", `${p.attempts}/${MAX_ATT}`], ["Active days (min)", `${p.daysMin}/${CFG.days}`], ["Avg per attempt", short(p.perAtt)], ["Est. damage lost", short(p.lost)]])}>
-      <div class="nm">${esc(p.player)}</div>${pips(p)}<div class="cnt num">${p.attempts}/${MAX_ATT}</div><div class="lost num">−${short(p.lost)}</div></div>`).join("")}</div>`
+  const head = `<div class="att-row att-head"><div>Player</div><div style="text-align:left">Attempts</div><div></div><div class="pp">Damage · % guild</div><div>× median</div><div class="lost">Lost</div></div>`;
+  const body = miss.length ? `<div class="att-list">${head}${miss.map(p => `<div class="att-row" ${playerTip(p)}>
+      <div class="nm">${esc(p.player)}</div>${pips(p)}<div class="cnt num">${p.attempts}/${MAX_ATT}</div>
+      <div class="dmg num">${short(p.damage)}<small>${pct(p.share, 2)}</small></div>
+      <div class="mult num" style="color:${tierOf(p.tier).color}">×${p.ratio.toFixed(1)}</div><div class="lost num">−${short(p.lost)}</div></div>`).join("")}</div>`
     : `<div class="empty">🎉 Everyone used all ${MAX_ATT} attempts.</div>`;
   return `<div class="card"><div class="section-head"><h2><span class="em">📅</span>Attendance</h2><span class="sub">${A.fullClears} full clears · ${A.missedAtt} attempts missed · ≈${short(A.lost)} left on the table</span></div>
-    ${body}<div class="legend"><span><i style="background:var(--aqua)"></i>attempt used (shown in order, actual days unknown)</span><span><i style="background:var(--surface-3);border:1px solid var(--line)"></i>missed</span><span style="color:var(--orange)">−X estimated lost damage</span></div></div>`;
+    ${body}<div class="legend"><span><i style="background:var(--aqua)"></i>attempt used (shown in order, actual days unknown)</span><span><i style="background:var(--surface-3);border:1px solid var(--line)"></i>missed</span><span><b>× median</b> = damage per attempt vs the guild's median player (×1.0 = typical, colour = tier)</span><span style="color:var(--orange)">−X estimated lost damage</span></div></div>`;
 }
 
 function renderHistory() {
@@ -658,12 +709,6 @@ function renderHistory() {
 
 const UP = "#5fd38d", DOWN = "#e66767";
 const attWarn = (p, pm, cm) => [p.prev && p.prev.attempts < MAX_ATT ? `${p.prev.attempts}/${MAX_ATT} att in ${pm}` : "", p.attempts < MAX_ATT ? `${p.attempts}/${MAX_ATT} att in ${cm}` : ""].filter(Boolean).join(" · ");
-const versusTip = (p, pm, cm) => tipAttr(p.player, [
-  ...(p.prev ? [[pm, full(p.prev.damage)]] : []), [cm, full(p.damage)],
-  ["Change", p.dmgDelta == null ? "new player" : signed(p.dmgDelta, x => pct(x, 0))],
-  ["Rank", p.prev ? `#${p.prev.rank} → #${p.rank}` : "#" + p.rank],
-  ["Attempts", p.prev ? `${p.prev.attempts} → ${p.attempts}` : `${p.attempts}`]]);
-
 function renderVersus(A) {
   const prev = analysed[current - 1];
   const pm = weekMonth(prev.week), cm = weekMonth(A.week);
@@ -719,12 +764,12 @@ function renderVersus(A) {
   const up = both.filter(p => p.dmgDelta > 0).slice(0, 5), down = both.filter(p => p.dmgDelta < 0).slice(-5).reverse();
   const mover = (p, i) => {
     const w = attWarn(p, pm, cm);
-    return `<div class="mv" ${versusTip(p, pm, cm)}><span class="mv-i">${i + 1}</span><span class="mv-n">${esc(p.player)}${w ? `<small>⚠ ${w}</small>` : ""}</span>
+    return `<div class="mv" ${playerTip(p)}><span class="mv-i">${i + 1}</span><span class="mv-n">${esc(p.player)}${w ? `<small>⚠ ${w}</small>` : ""}</span>
       <span class="num mv-v">${short(p.prev.damage, 1)} → ${short(p.damage, 1)}</span><span class="num mv-p ${p.dmgDelta > 0 ? "up" : "down"}">${signed(p.dmgDelta, x => pct(x, 0))}</span></div>`;
   };
   const joined = A.ps.filter(p => !p.prev);
   const newMax = Math.max(...joined.map(p => p.damage), 1);
-  const newRows = joined.map(p => `<div class="nw" ${versusTip(p, pm, cm)}><span class="mv-n">${esc(p.player)} <span class="nw-r">#${p.rank}${p.attempts < MAX_ATT ? ` · ⚠ ${p.attempts}/${MAX_ATT}` : ""}</span></span>
+  const newRows = joined.map(p => `<div class="nw" ${playerTip(p)}><span class="mv-n">${esc(p.player)} <span class="nw-r">#${p.rank}${p.attempts < MAX_ATT ? ` · ⚠ ${p.attempts}/${MAX_ATT}` : ""}</span></span>
     <div class="nw-track"><i style="width:${(p.damage / newMax * 100).toFixed(1)}%"></i></div><b class="num nw-v">${short(p.damage, 1)}</b></div>`).join("");
   const movers = `<div class="card"><div class="section-head"><h2><span class="em">🎢</span>Movers</h2><span class="sub">Change in total damage</span></div>
     <div class="mv-head up">▲ Top 5 up</div>${up.map(mover).join("") || `<div class="sub">—</div>`}
@@ -762,11 +807,33 @@ function renderDumbbell(A) {
       val = `<tspan style="fill:var(--violet);font-weight:700">new</tspan>`;
     }
     const v = `<text x="${W - pr}" y="${y}" text-anchor="end" dominant-baseline="central" style="font-size:${narrow ? 11 : 12}px;fill:var(--text-secondary);font-family:var(--mono)">${val}</text>`;
-    return `<g ${versusTip(p, pm, cm)}>${i % 2 ? "" : `<rect x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}" fill="rgba(255,255,255,.025)"/>`}${nm}${mark}${v}<rect class="hit" x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}"/></g>`;
+    return `<g ${playerTip(p)}>${i % 2 ? "" : `<rect x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}" fill="rgba(255,255,255,.025)"/>`}${nm}${mark}${v}<rect class="hit" x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}"/></g>`;
   }).join("");
   return `<div class="card section"><div class="section-head"><h2><span class="em">🏃</span>Every player: ${pm} → ${cm}</h2><span class="sub">Sorted by ${cm} damage · find yourself</span></div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Damage per player, previous vs current tournament">${g}</svg>
     <div class="legend"><span><i class="ring" style="border-color:${UP}"></i>${pm}</span><span><i class="dot" style="background:${UP}"></i>${cm} — more damage</span><span><i class="dot" style="background:${DOWN}"></i>less damage</span><span><i class="dot" style="background:var(--violet)"></i>new player</span><span>⚠ not all ${MAX_ATT} attempts in one of them</span></div></div>`;
+}
+
+function renderPowerChange(A) {
+  const prev = analysed[current - 1];
+  const pm = weekMonth(prev.week), cm = weekMonth(A.week);
+  const both = A.ps.filter(p => p.prev && p.prev.power).map(p => ({ p, d: p.power - p.prev.power, r: p.power / p.prev.power - 1 })).sort((a, b) => b.r - a.r);
+  if (!both.length) return "";
+  const maxR = Math.max(...both.map(x => Math.abs(x.r))) || 1;
+  const up = both.filter(x => x.r > 0).length, down = both.filter(x => x.r < 0).length;
+  const avg = both.reduce((s, x) => s + x.r, 0) / both.length;
+  const tot = both.reduce((s, x) => s + x.p.power, 0) / both.reduce((s, x) => s + x.p.prev.power, 0) - 1;
+  const rows = both.map(({ p, d, r }) => {
+    const c = r >= 0 ? UP : DOWN, w = Math.abs(r) / maxR * 50;
+    const bar = `<i style="${r >= 0 ? `left:50%` : `right:50%`};width:${w.toFixed(1)}%;background:${c}"></i>`;
+    const dd = p.dmgDelta == null ? "—" : `<span style="color:${p.dmgDelta >= 0 ? UP : DOWN}">${signed(p.dmgDelta, x => pct(x, 0))}</span>`;
+    return `<div class="pw" ${playerTip(p)}><span class="pw-n">${esc(p.player)}</span><div class="pw-track">${bar}</div>
+      <span class="pw-v" style="color:${c}">${signed(r, x => pct(x, 1))}<small>${signed(d, x => short(x))}</small></span><span class="pw-d"><small>dmg</small>${dd}</span></div>`;
+  }).join("");
+  return `<div class="card section"><div class="section-head"><h2><span class="em">🧱</span>Power: ${pm} → ${cm}</h2><span class="sub">Roster power change per player · biggest growth first</span></div>
+    <div class="pw-sum"><span>📈 <b style="color:${UP}">${up}</b> grew</span><span>📉 <b style="color:${DOWN}">${down}</b> dropped</span><span>Average player <b style="color:${avg >= 0 ? UP : DOWN}">${signed(avg, x => pct(x, 1))}</b></span><span>Guild power (same players) <b style="color:${tot >= 0 ? UP : DOWN}">${signed(tot, x => pct(x, 1))}</b></span></div>
+    <div class="pw-list">${rows}</div>
+    <div class="legend"><span><i style="background:${UP}"></i>more power</span><span><i style="background:${DOWN}"></i>less power</span><span><b>dmg</b> = damage change vs ${pm} — did the extra power pay off?</span><span>Only players who played both (${both.length})</span></div></div>`;
 }
 
 const COLS = [
@@ -817,7 +884,7 @@ function render() {
   document.getElementById("app").innerHTML =
     shot("01-summary", renderHeader(A) + renderKPIs(A)) +
     shot("02-race-insights", renderRace(A) + renderInsights(A), "grid two section") +
-    (current > 0 ? shot("02b-versus", renderVersus(A)) + shot("02c-versus-players", renderDumbbell(A)) : "") +
+    (current > 0 ? shot("02b-versus", renderVersus(A)) + shot("02c-versus-players", renderDumbbell(A)) + shot("02d-versus-power", renderPowerChange(A)) : "") +
     shot("03-awards", renderAwards(A)) +
     shot("04-distribution", renderDistribution(A)) +
     shot("05-power-carry", renderScatter(A) + renderConcentration(A), "grid section") +
